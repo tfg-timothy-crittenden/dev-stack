@@ -1,6 +1,6 @@
 services:
   mailpit:
-    image: axllent/mailpit
+    image: axllent/mailpit@sha256:98b916bd3c8d61f7633a52d3ea2f58d00620cb01ca57ab59edde68c347a95365
     container_name: mailpit
     restart: unless-stopped
     ports:
@@ -18,7 +18,7 @@ services:
     networks:
       - tfg-net
   eureka:
-    image: ghcr.io/tfg-timothy-crittenden/eureka:latest
+    image: ghcr.io/tfg-timothy-crittenden/eureka:latest@sha256:19e39d71e2f984e60f14c5bf1a7a82f8a190849a9e870c2e61ba6a4d94eb078a
     container_name: eureka
     ports:
       - "8761:8761"
@@ -33,7 +33,7 @@ services:
       - tfg-net
 
   user-db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
     container_name: user-db
     environment:
       POSTGRES_DB: user_db
@@ -41,6 +41,10 @@ services:
       POSTGRES_PASSWORD: secret
     ports:
       - "5433:5432"
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
     volumes:
       - user-db-data:/var/lib/postgresql/data
     healthcheck:
@@ -53,7 +57,7 @@ services:
       - tfg-net
 
   material-db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
     container_name: material-db
     environment:
       POSTGRES_DB: material_db
@@ -81,7 +85,7 @@ services:
       - tfg-net
 
   classroom-db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
     container_name: classroom-db
     environment:
       POSTGRES_DB: classroom_db
@@ -109,7 +113,7 @@ services:
       - tfg-net
 
   user-service:
-    image: ghcr.io/tfg-timothy-crittenden/user-service:latest
+    image: ghcr.io/tfg-timothy-crittenden/user-service:latest@sha256:399989d1950e8f466cfc30639443eaff9f6bda409bf71a65ea2ba56c2b664f0e
     container_name: user-service
     ports:
       - "18081:8082"
@@ -121,9 +125,9 @@ services:
       SPRING_DATASOURCE_PASSWORD: secret
       SPRING_SQL_INIT_MODE: always
       SPRING_JPA_DEFER_DATASOURCE_INITIALIZATION: "true"
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
       MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,prometheus
-
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       # Observability
       OTEL_SERVICE_NAME: user-service
       OTEL_TRACES_EXPORTER: otlp
@@ -173,7 +177,7 @@ services:
       - tfg-net
 
   material-service:
-    image: ghcr.io/tfg-timothy-crittenden/material-service:latest
+    image: ghcr.io/tfg-timothy-crittenden/material-service:latest@sha256:0659b5f8934477e04106e995cbf36c3156db073f39840c344867affda78b4eb7
     container_name: material-service
     ports:
       - "18082:8082"
@@ -211,8 +215,8 @@ services:
         -Deureka.instance.preferIpAddress=false
       SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
       MINIO_URL: http://minio:9000
-      MINIO_ACCESS_KEY: minioadmin
-      MINIO_SECRET_KEY: minioadmin123
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
     volumes:
       - otel-java-agent:/otel:ro
     depends_on:
@@ -231,9 +235,7 @@ services:
       - tfg-net
 
   gateway:
-    build:
-      context: ../tfg-gateway
-      dockerfile: Dockerfile
+    image: ghcr.io/tfg-timothy-crittenden/gateway:latest@sha256:e15f10686d711486bab1b1fd199c2b3b658fcc76a226ce4478b49824180824d1
     container_name: gateway
     ports:
       - "8080:8080"
@@ -242,6 +244,7 @@ services:
       EUREKA_PORT: "8761"
       SERVICE_IP: gateway
       SERVER_PORT: "8080"
+      APP_CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:5173"
       # Observability
       OTEL_SERVICE_NAME: gateway
       OTEL_TRACES_EXPORTER: otlp
@@ -266,7 +269,7 @@ services:
       - tfg-net
 
   frontend:
-    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest
+    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest@sha256:a05f1cecb7efa45cbba6f098a4ee9dedebfe415e45cbbf699568d830329faf32
 
     environment:
       API_UPSTREAM: http://gateway:8080
@@ -287,7 +290,7 @@ services:
       - tfg-net
 
   classroom-service:
-    image: ghcr.io/tfg-timothy-crittenden/classroom-service:latest
+    image: ghcr.io/tfg-timothy-crittenden/classroom-service:latest@sha256:788dcc9a36ee76203d2f7f8e49c01405409b22f8f773f1bd6b4b7ede523f1880
     container_name: classroom-service
     ports:
       - "18083:8082"
@@ -359,7 +362,7 @@ services:
       - tfg-net
 
   otel-java-agent-init:
-    image: ghcr.io/open-telemetry/opentelemetry-operator/autoinstrumentation-java:latest
+    image: ghcr.io/open-telemetry/opentelemetry-operator/autoinstrumentation-java:latest@sha256:0650a01a5550c97a0f97205359d1ea2d47aafa4125979c0d8dcb59a1bc8ed9ce
     container_name: otel-java-agent-init
     command:
       - sh
@@ -383,12 +386,12 @@ services:
     restart: "no"
 
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-02-28T09-55-16Z
+    image: quay.io/minio/minio:RELEASE.2025-02-28T09-55-16Z@sha256:a929054ae025fa7997857cd0e2a2e3029238e31ad89877326dc032f4c1a14259
     container_name: minio
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
     ports:
       - "9000:9000"
       - "9001:9001"
@@ -403,8 +406,21 @@ services:
     restart: unless-stopped
     networks:
       - tfg-net
+
+  minio-client:
+    image: pgsty/mc:RELEASE.2026-12-07T07-00-00Z@sha256:a06865b0188e26e91e710f38ade6025c71de209a90035607822f1518f949e6b9
+    profiles:
+      - tools
+    environment:
+      MC_HOST_local: "http://${MINIO_ROOT_USER}:${MINIO_ROOT_PASSWORD}@minio:9000"
+      MINIO_BUCKET: ${MINIO_BUCKET:-toefl}
+    networks:
+      - tfg-net
+    volumes:
+      - ${BACKUP_ROOT:-./backups/material}:/backups
+
   zookeeper:
-    image: bitnamilegacy/zookeeper:3.9.3-debian-12-r20
+    image: bitnamilegacy/zookeeper:3.9.3-debian-12-r20@sha256:733bc558e691762c1b7c6664d013fee614e614afe2b4d69125e18508bf06c62d
     container_name: zookeeper
     environment:
       ALLOW_ANONYMOUS_LOGIN: "yes"
@@ -421,7 +437,7 @@ services:
       - tfg-net
 
   kafka:
-    image: bitnamilegacy/kafka:3.7.0-debian-12-r6
+    image: bitnamilegacy/kafka:3.7.0-debian-12-r6@sha256:ef04381173b1f7cb6cb8bc2f6cde37ad556c6a7cd98d5ce37cb004c3d1f971c9
     container_name: kafka
     depends_on:
       zookeeper:
@@ -449,7 +465,7 @@ services:
       - tfg-net
 
   kafka-ui:
-    image: provectuslabs/kafka-ui:latest
+    image: provectuslabs/kafka-ui:latest@sha256:8f2ff02d64b0a7a2b71b6b3b3148b85f66d00ec20ad40c30bdcd415d46d31818
     container_name: kafka-ui
     depends_on:
       kafka:
@@ -464,7 +480,7 @@ services:
       - tfg-net
 
   kafka-connect:
-    image: quay.io/debezium/connect:3.6
+    image: quay.io/debezium/connect:3.6@sha256:86681dea5536e28be94772b2821499a420d1b000080af234b049c0a2fcc5b354
     container_name: kafka-connect
 
     depends_on:
@@ -474,7 +490,8 @@ services:
         condition: service_healthy
       classroom-db:
         condition: service_healthy
-
+      user-db:
+        condition: service_healthy
     ports:
       - "18084:8083"
 
@@ -500,7 +517,7 @@ services:
       - tfg-net
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:latest@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
     ports:
       - "9090:9090"
     restart: unless-stopped
@@ -512,7 +529,7 @@ services:
       - tfg-net
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:latest@sha256:f772d434e8fab0049deb2b1b30abd43342bcfca1537614aa8d36080232cf4283
     ports:
       - "3001:3000"
     restart: unless-stopped
@@ -526,7 +543,7 @@ services:
       - tfg-net
 
   tempo:
-    image: grafana/tempo:latest
+    image: grafana/tempo:latest@sha256:1ce31d6d7ffab62189685e8c47881d4a561c5d38bd0dbd66e40ca83cef07923d
     command: [ "-config.file=/etc/tempo.yml" ]
     ports:
       - "3200:3200"
@@ -539,7 +556,7 @@ services:
     networks:
       - tfg-net
   loki:
-    image: grafana/loki:latest
+    image: grafana/loki:latest@sha256:d70e4659623f3e109af669cae76fe2a5dd5be54e2298fe8aed380d982fbc2500
     restart: unless-stopped
     ports:
       - "3100:3100"
@@ -547,7 +564,7 @@ services:
       - tfg-net
 
   alloy:
-    image: grafana/alloy:latest
+    image: grafana/alloy:latest@sha256:b8ec653c44235fbe910879145dac3597d66b0aaecf60bcbbe82580767771a839
     command:
       - run
       - /etc/alloy/config.alloy

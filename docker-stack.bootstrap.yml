@@ -1,0 +1,24 @@
+services:
+  caddy:
+    deploy:
+      replicas: 0
+
+  frontend:
+    deploy:
+      replicas: 0
+
+  gateway:
+    deploy:
+      replicas: 0
+
+  user-service:
+    deploy:
+      replicas: 0
+
+  classroom-service:
+    deploy:
+      replicas: 0
+
+  material-service:
+    deploy:
+      replicas: 0

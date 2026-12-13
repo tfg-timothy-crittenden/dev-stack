@@ -16,8 +16,10 @@ bin/
 !**/src/test/**/bin/
 
 #env
-env
 .env
+.env.dev
+.env.prod
+mc-config/
 
 ### NetBeans ###
 /nbproject/private/
@@ -31,3 +33,25 @@ env
 
 ### Mac OS ###
 .DS_Store
+# Runtime data and backups
+/backups/
+/mc-config/
+
+# IDE configuration
+/.idea/
+*.iml
+
+# Environment files
+.env.*
+!.env.*.example
+
+# Temporary deployment files
+*.bak
+*.backup
+*.pre-migration.yml
+*.pre-housekeeping
+/compose-resolved.yml
+/wsl
+
+# Production reverse proxy configuration with credentials
+/Caddyfile
