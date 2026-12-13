@@ -110,8 +110,12 @@ http://localhost:3000
 | mdoe | mary.doe@example.com | Profesor |
 | rjohnson | robert.johnson@example.com | Administrador y profesor |
 
-Las credenciales de las cuentas de demostración se
-proporcionan junto con la documentación de la entrega.
+La contraseña de las tres cuentas de demostración es
+`password`.
+
+Estas credenciales son públicas y están destinadas
+exclusivamente al entorno de evaluación local.
+No deben utilizarse en producción.
 
 También es posible registrar nuevas cuentas desde la
 interfaz de la aplicación.
