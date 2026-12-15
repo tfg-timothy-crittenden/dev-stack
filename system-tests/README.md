@@ -35,7 +35,8 @@ Desde la raíz del repositorio:
 | AuthenticationIT | 6 |
 | RoleAuthorizationIT | 15 |
 | ResourceAuthorizationIT | 32 |
-| Total | 53 |
+| MaterialAdministrationIT | 20 |
+| Total | 73 |
 
 Las pruebas comprueban la autenticación, las restricciones
 asociadas a los roles de plataforma y el control de acceso
