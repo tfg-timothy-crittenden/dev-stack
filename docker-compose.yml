@@ -1,7 +1,6 @@
 services:
   mailpit:
     image: axllent/mailpit@sha256:98b916bd3c8d61f7633a52d3ea2f58d00620cb01ca57ab59edde68c347a95365
-    container_name: mailpit
     restart: unless-stopped
     ports:
       - "8025:8025"
@@ -19,7 +18,6 @@ services:
       - tfg-net
   eureka:
     image: ghcr.io/tfg-timothy-crittenden/eureka:latest@sha256:19e39d71e2f984e60f14c5bf1a7a82f8a190849a9e870c2e61ba6a4d94eb078a
-    container_name: eureka
     ports:
       - "8761:8761"
     healthcheck:
@@ -34,7 +32,6 @@ services:
 
   user-db:
     image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
-    container_name: user-db
     environment:
       POSTGRES_DB: user_db
       POSTGRES_USER: myuser
@@ -58,7 +55,6 @@ services:
 
   material-db:
     image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
-    container_name: material-db
     environment:
       POSTGRES_DB: material_db
       POSTGRES_USER: myuser
@@ -86,7 +82,6 @@ services:
 
   classroom-db:
     image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
-    container_name: classroom-db
     environment:
       POSTGRES_DB: classroom_db
       POSTGRES_USER: myuser
@@ -114,7 +109,6 @@ services:
 
   user-service:
     image: ghcr.io/tfg-timothy-crittenden/user-service:latest@sha256:399989d1950e8f466cfc30639443eaff9f6bda409bf71a65ea2ba56c2b664f0e
-    container_name: user-service
     ports:
       - "18081:8082"
 
@@ -178,7 +172,6 @@ services:
 
   material-service:
     image: ghcr.io/tfg-timothy-crittenden/material-service:v1.0.0-rc.3@sha256:7ff1cfeec7434bd8dd9daf39fdb44d690416f6d093a31ccbccbf2b0c640cc889
-    container_name: material-service
     ports:
       - "18082:8082"
     environment:
@@ -236,7 +229,6 @@ services:
 
   gateway:
     image: ghcr.io/tfg-timothy-crittenden/gateway:latest@sha256:e15f10686d711486bab1b1fd199c2b3b658fcc76a226ce4478b49824180824d1
-    container_name: gateway
     ports:
       - "8080:8080"
     environment:
@@ -273,7 +265,6 @@ services:
 
     environment:
       API_UPSTREAM: http://gateway:8080
-    container_name: frontend
     ports:
       - "3000:80"
     volumes:
@@ -291,7 +282,6 @@ services:
 
   classroom-service:
     image: ghcr.io/tfg-timothy-crittenden/classroom-service:latest@sha256:788dcc9a36ee76203d2f7f8e49c01405409b22f8f773f1bd6b4b7ede523f1880
-    container_name: classroom-service
     ports:
       - "18083:8082"
       - "19093:9093" # optional, useful if you want to test gRPC from the host
@@ -363,7 +353,6 @@ services:
 
   otel-java-agent-init:
     image: ghcr.io/open-telemetry/opentelemetry-operator/autoinstrumentation-java:latest@sha256:0650a01a5550c97a0f97205359d1ea2d47aafa4125979c0d8dcb59a1bc8ed9ce
-    container_name: otel-java-agent-init
     command:
       - sh
       - -ec
@@ -387,7 +376,6 @@ services:
 
   minio:
     image: quay.io/minio/minio:RELEASE.2025-02-28T09-55-16Z@sha256:a929054ae025fa7997857cd0e2a2e3029238e31ad89877326dc032f4c1a14259
-    container_name: minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
@@ -421,7 +409,6 @@ services:
 
   zookeeper:
     image: bitnamilegacy/zookeeper:3.9.3-debian-12-r20@sha256:733bc558e691762c1b7c6664d013fee614e614afe2b4d69125e18508bf06c62d
-    container_name: zookeeper
     environment:
       ALLOW_ANONYMOUS_LOGIN: "yes"
     ports:
@@ -438,7 +425,6 @@ services:
 
   kafka:
     image: bitnamilegacy/kafka:3.7.0-debian-12-r6@sha256:ef04381173b1f7cb6cb8bc2f6cde37ad556c6a7cd98d5ce37cb004c3d1f971c9
-    container_name: kafka
     depends_on:
       zookeeper:
         condition: service_healthy
@@ -466,7 +452,6 @@ services:
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest@sha256:8f2ff02d64b0a7a2b71b6b3b3148b85f66d00ec20ad40c30bdcd415d46d31818
-    container_name: kafka-ui
     depends_on:
       kafka:
         condition: service_healthy
@@ -481,7 +466,6 @@ services:
 
   kafka-connect:
     image: quay.io/debezium/connect:3.6@sha256:86681dea5536e28be94772b2821499a420d1b000080af234b049c0a2fcc5b354
-    container_name: kafka-connect
 
     depends_on:
       kafka:
