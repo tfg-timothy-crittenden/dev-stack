@@ -347,6 +347,19 @@ docker compose up -d --no-build gateway
 wait_for_health gateway 8080
 wait_for_eureka TFG-GATEWAY
 
+echo "Waiting for Material Service routing through gateway..."
+
+deadline=$((SECONDS + 120))
+
+until [[ "$(curl -s --max-time 5   -o /dev/null -w '%{http_code}'   http://localhost:8080/materials/api/toefl-speaking/sections-summaries)" == "401" ]]; do
+
+  (( SECONDS < deadline ))     || fail "Material Service is not reachable through gateway."
+
+  sleep 2
+done
+
+echo "Material Service is reachable through gateway."
+
 docker compose up -d --no-build frontend
 
 deadline=$((SECONDS + 60))
