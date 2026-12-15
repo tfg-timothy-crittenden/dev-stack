@@ -362,6 +362,28 @@ done
 
 verify_connectors
 
+if [[ "$INIT" == true ]]; then
+  echo
+  echo "Initialising demonstration material assignments..."
+  bash scripts/seed-demo-materials.sh
+
+  echo "Waiting for demonstration material projections..."
+
+  deadline=$((SECONDS + 120))
+
+  until [[ "$(db_query classroom-db classroom_db     "SELECT COUNT(*) FROM material_reference mr
+     LEFT JOIN material_details md
+       ON mr.material_id = md.material_id
+     WHERE md.material_id IS NULL;")" == "0" ]]; do
+
+    (( SECONDS < deadline ))       || fail "Material projections did not become available."
+
+    sleep 2
+  done
+
+  echo "All assigned materials have corresponding projections."
+fi
+
 echo
 echo "========================================"
 echo " Local application started successfully"
