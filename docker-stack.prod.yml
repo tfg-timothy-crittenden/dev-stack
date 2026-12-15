@@ -415,7 +415,7 @@ services:
     - tfg-net
     logging: *id001
   material-service:
-    image: ghcr.io/tfg-timothy-crittenden/material-service:latest@sha256:0659b5f8934477e04106e995cbf36c3156db073f39840c344867affda78b4eb7
+    image: ghcr.io/tfg-timothy-crittenden/material-service:v1.0.0-rc.3@sha256:7ff1cfeec7434bd8dd9daf39fdb44d690416f6d093a31ccbccbf2b0c640cc889
     expose:
     - '8082'
     environment:
