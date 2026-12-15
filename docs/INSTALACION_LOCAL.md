@@ -39,7 +39,7 @@ y al desarrollo local, no al despliegue en producción.
 Clonar la versión correspondiente a la entrega:
 
 ```bash
-git clone --branch v1.0.0-rc.2 \
+git clone --branch v1.0.0-rc.3 \
   https://github.com/tfg-timothy-crittenden/dev-stack.git
 
 cd dev-stack
@@ -146,7 +146,7 @@ habitual de la aplicación.
 Para detener los contenedores conservando su estado:
 
 ```bash
-docker compose stop
+docker compose --env-file .env.dev stop
 ```
 
 ## 9. Ejecuciones posteriores
@@ -165,19 +165,19 @@ una instalación existente.
 Consultar el estado de los contenedores:
 
 ```bash
-docker compose ps -a
+docker compose --env-file .env.dev ps -a
 ```
 
 Consultar los registros:
 
 ```bash
-docker compose logs --tail=100
+docker compose --env-file .env.dev logs --tail=100
 ```
 
 Consultar los registros de un servicio concreto:
 
 ```bash
-docker compose logs --tail=100 material-service
+docker compose --env-file .env.dev logs --tail=100 material-service
 ```
 
 Si la instalación inicial falla, debe identificarse la
@@ -197,7 +197,7 @@ las aulas y los materiales creados posteriormente.
 inicial del entorno de evaluación.
 
 ```bash
-docker compose down --volumes
+docker compose --env-file .env.dev down --volumes
 
 bash deploy-local.sh --init backups/material/2026-12-11_123226
 ```
