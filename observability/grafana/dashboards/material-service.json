@@ -2,28 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "material-service-observability",
-    "namespace": "default",
-    "uid": "c069f21f-a121-42c5-9d36-81b51e9e3df1",
-    "resourceVersion": "1787238068646982",
-    "generation": 4,
-    "creationTimestamp": "2026-08-20T12:02:42Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "738956856827904"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "access-policy:service",
-      "grafana.app/folder": "efvjvktw810cga",
-      "grafana.app/managedBy": "classic-file-provisioning",
-      "grafana.app/managerId": "TFG",
-      "grafana.app/sourceChecksum": "56e87b990d02e7928adfc59413ea4351",
-      "grafana.app/sourcePath": "/var/lib/grafana/dashboards/material-service.json",
-      "grafana.app/sourceTimestamp": "1787237978000",
-      "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-08-20T15:01:08Z",
-      "grafana.app/folderTitle": "TFG",
-      "grafana.app/folderUrl": "/dashboards/f/efvjvktw810cga/tfg"
-    }
+    "name": "material-service-observability"
   },
   "spec": {
     "annotations": [

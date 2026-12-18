@@ -2,28 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "adx47xb",
-    "namespace": "default",
-    "uid": "6f47633c-4f79-47fc-b4a5-8bd627da626e",
-    "resourceVersion": "1787225011112013",
-    "generation": 16,
-    "creationTimestamp": "2026-08-19T16:26:46Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "443027269074944"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "user:ffvjvkomn8flsf",
-      "grafana.app/folder": "efvjvktw810cga",
-      "grafana.app/managedBy": "classic-file-provisioning",
-      "grafana.app/managerId": "TFG",
-      "grafana.app/sourceChecksum": "54835168751f69f44deff0bc3a35263a",
-      "grafana.app/sourcePath": "/var/lib/grafana/dashboards/logs.json",
-      "grafana.app/sourceTimestamp": "1787224975000",
-      "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-08-20T11:20:49Z",
-      "grafana.app/folderTitle": "TFG",
-      "grafana.app/folderUrl": "/dashboards/f/efvjvktw810cga/tfg"
-    }
+    "name": "adx47xb"
   },
   "spec": {
     "annotations": [

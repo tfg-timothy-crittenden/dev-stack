@@ -2,28 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "user-service-observability",
-    "namespace": "default",
-    "uid": "62d243a8-f912-4df6-84c4-c4cf91f75f86",
-    "resourceVersion": "1787237016415996",
-    "generation": 4,
-    "creationTimestamp": "2026-08-18T12:08:08Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "15551770324992"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "access-policy:service",
-      "grafana.app/folder": "efvjvktw810cga",
-      "grafana.app/managedBy": "classic-file-provisioning",
-      "grafana.app/managerId": "TFG",
-      "grafana.app/sourceChecksum": "ea289ce1fdc1e8da510f5492aee8ec5a",
-      "grafana.app/sourcePath": "/var/lib/grafana/dashboards/user-service.json",
-      "grafana.app/sourceTimestamp": "1787237012000",
-      "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-08-20T14:43:36Z",
-      "grafana.app/folderTitle": "TFG",
-      "grafana.app/folderUrl": "/dashboards/f/efvjvktw810cga/tfg"
-    }
+    "name": "user-service-observability"
   },
   "spec": {
     "annotations": [
