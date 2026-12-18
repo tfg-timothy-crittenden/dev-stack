@@ -23,7 +23,7 @@ individualmente los componentes de la arquitectura.
 - Bash.
 - Python 3.
 - curl.
-- tar y sha256sum.
+- tar y sha256sum o shasum.
 - Conexión a Internet durante la instalación.
 
 Se recomienda disponer de 16 GB de memoria RAM y de
@@ -34,12 +34,24 @@ Docker debe estar en ejecución antes de iniciar la instalación.
 El entorno está destinado exclusivamente a la evaluación
 y al desarrollo local, no al despliegue en producción.
 
+### Compatibilidad
+
+La instalación se ha validado en Windows mediante WSL2
+sobre arquitectura AMD64.
+
+Los scripts se han adaptado para mejorar su portabilidad
+a macOS. No obstante, no se ha realizado una validación
+completa en dicho sistema operativo.
+
+En equipos Apple Silicon, algunas imágenes requieren
+emulación AMD64. Esta configuración no se ha validado.
+
 ## 3. Obtención del proyecto
 
 Clonar la versión correspondiente a la entrega:
 
 ```bash
-git clone --branch v1.0.0-rc.3 \
+git clone --branch v1.0.0-rc.4 \
   https://github.com/tfg-timothy-crittenden/dev-stack.git
 
 cd dev-stack
