@@ -375,7 +375,7 @@ services:
     restart: "no"
 
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-02-28T09-55-16Z@sha256:a929054ae025fa7997857cd0e2a2e3029238e31ad89877326dc032f4c1a14259
+    image: pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
@@ -465,7 +465,7 @@ services:
       - tfg-net
 
   kafka-connect:
-    image: quay.io/debezium/connect:3.6@sha256:86681dea5536e28be94772b2821499a420d1b000080af234b049c0a2fcc5b354
+    image: quay.io/debezium/connect:3.6@sha256:8ba73bc617b3247751ebee3da33f47d2b3a61b1b012677730ef0b0ccf71491c5
 
     depends_on:
       kafka:

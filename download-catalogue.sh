@@ -36,7 +36,11 @@ echo "Verifying archive checksum..."
 
 (
     cd "$TMP_DIR"
-    sha256sum -c "${ARCHIVE}.sha256"
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum -c "${ARCHIVE}.sha256"
+    else
+        shasum -a 256 -c "${ARCHIVE}.sha256"
+    fi
 )
 
 echo "Extracting catalogue..."
@@ -51,7 +55,7 @@ for file in BACKUP_COMPLETE BACKUP_VERIFIED BACKUP_MODE material-db.dump; do
 done
 
 mkdir -p "$DEST"
-mv -T "${TMP_DIR}/${BACKUP_NAME}" "$TARGET"
+mv "${TMP_DIR}/${BACKUP_NAME}" "$TARGET"
 
 echo
 echo "Catalogue downloaded and verified successfully."
