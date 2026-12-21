@@ -261,7 +261,7 @@ services:
       - tfg-net
 
   frontend:
-    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest@sha256:fd0dd202f27e119cbd5a8f32e69bb6209ecfee360e4d2b6ad9972fb51ce8377d
+    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest@sha256:0521014fac634af7e9d5bbd43cb8bd1fafa8a4719a80a21a1688222d21d9e772
 
     environment:
       API_UPSTREAM: http://gateway:8080
