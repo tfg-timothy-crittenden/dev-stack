@@ -51,7 +51,7 @@ emulación AMD64. Esta configuración no se ha validado.
 Clonar la versión correspondiente a la entrega:
 
 ```bash
-git clone --branch v1.0.0-rc.4 \
+git clone --branch v1.0.0-rc.6 \
   https://github.com/tfg-timothy-crittenden/dev-stack.git
 
 cd dev-stack
