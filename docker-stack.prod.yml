@@ -337,7 +337,7 @@ services:
     - tfg-net
     logging: *id001
   user-service:
-    image: ghcr.io/tfg-timothy-crittenden/user-service:latest@sha256:399989d1950e8f466cfc30639443eaff9f6bda409bf71a65ea2ba56c2b664f0e
+    image: ghcr.io/tfg-timothy-crittenden/user-service:latest@sha256:6e0133d253f852b662d5bac07d8ec5f3af804b733c32e5bf9c834f08052cc089
     expose:
     - '8084'
     environment:
@@ -415,7 +415,7 @@ services:
     - tfg-net
     logging: *id001
   material-service:
-    image: ghcr.io/tfg-timothy-crittenden/material-service:v1.0.0-rc.3@sha256:7ff1cfeec7434bd8dd9daf39fdb44d690416f6d093a31ccbccbf2b0c640cc889
+    image: ghcr.io/tfg-timothy-crittenden/material-service:latest@sha256:9b99341314711845f1488eb8766764e71f97497ea124a3cd73cc316e4721b263
     expose:
     - '8082'
     environment:
@@ -497,7 +497,7 @@ services:
     - tfg-net
     logging: *id001
   classroom-service:
-    image: ghcr.io/tfg-timothy-crittenden/classroom-service:latest@sha256:3bffef5969069ae20b43c2ebf9381e77d008d787d50b4df8b543485782d7a3be
+    image: ghcr.io/tfg-timothy-crittenden/classroom-service:latest@sha256:7b403a3aceb569223892f09904da5d261a42f172c2714fe3f98cd926940b880f
     expose:
     - '8083'
     environment:
@@ -610,7 +610,7 @@ services:
     - tfg-net
     logging: *id001
   frontend:
-    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest@sha256:032ccf5c2e3190e208c70117d12b88fbdfb0e780008e20654977f77e4f232676
+    image: ghcr.io/tfg-timothy-crittenden/tfg-frontend:latest@sha256:fd0dd202f27e119cbd5a8f32e69bb6209ecfee360e4d2b6ad9972fb51ce8377d
     expose:
     - '80'
     environment:
