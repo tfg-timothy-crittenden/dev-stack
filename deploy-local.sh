@@ -66,6 +66,11 @@ fi
 
 docker compose config --quiet
 
+# Build the six application images from the source code included in the submission.
+# Infrastructure images are still downloaded from their upstream registries.
+echo "Building application images from source..."
+docker compose build eureka user-service classroom-service material-service gateway frontend
+
 wait_for_health() {
   local name="$1"
   local port="$2"
