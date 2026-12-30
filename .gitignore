@@ -57,3 +57,6 @@ mc-config/
 /Caddyfile
 /delivery/
 /evidence/
+
+# Assembled evaluation source snapshots (packaged locally, never committed).
+/sources/
