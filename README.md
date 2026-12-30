@@ -2,16 +2,20 @@
 
 Trabajo de Fin de Grado — Ingeniería Informática, UOC.
 
-Este repositorio contiene la configuración de infraestructura,
-los scripts de despliegue y las pruebas de sistema de la plataforma.
+Entrega de código fuente y entorno local de evaluación.
 
-## Instalación y evaluación
+## Instalación
+
+Descomprimir el ZIP, iniciar Docker y ejecutar desde el directorio `TFG`:
+
+```bash
+docker compose up --build -d
+```
+
+Abrir http://localhost:3000 cuando finalice la inicialización.
 
 - [Guía de instalación local](docs/INSTALACION_LOCAL.md)
+- [Revisiones del código fuente](SOURCE_REVISIONS.md)
 - [Pruebas de sistema](system-tests/README.md)
 
-La instalación local utiliza Docker Compose, imágenes
-precompiladas y un catálogo de materiales de demostración.
-
-No es necesario compilar los microservicios ni instalar
-individualmente Java, PostgreSQL, Kafka o Node.js.
+Las aplicaciones se construyen a partir del código fuente incluido; Docker descarga las dependencias externas y las imágenes de infraestructura. La inicialización del catálogo, los conectores Debezium y los datos de demostración se realiza dentro de contenedores.
