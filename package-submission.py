@@ -45,6 +45,12 @@ def checked(path):
 
 
 def potential_secret(path):
+    # This tracked Vite file is public routing configuration, not credentials.
+    if path.relative_to(ROOT).as_posix() == 'sources/tfg-frontend/.env':
+        expected = ["VITE_AUTH_API_URL=/users/api/auth","VITE_CLASSROOMS_API_URL=/classrooms/api/classrooms","VITE_USERS_API_URL=/users/api/users","VITE_TOEFL_SPEAKING_API_URL=/materials/api/toefl-speaking","VITE_STORAGE_API_URL=/materials/api/storage"]
+        actual = [line.strip() for line in path.read_text(encoding='utf-8').splitlines()
+                  if line.strip() and not line.lstrip().startswith('#')]
+        return sorted(actual) != sorted(expected)
     name = path.name.lower()
     return (name in SENSITIVE_NAMES or path.suffix.lower() in SENSITIVE_SUFFIXES
             or (name.startswith('.env') and not name.endswith(('.example', '.sample', '.template'))))
