@@ -4,9 +4,10 @@ set -euo pipefail
 
 python3 - <<'PY'
 import json
+import os
 import urllib.request
 
-BASE_URL = "http://localhost:8080"
+BASE_URL = os.environ.get("BASE_URL", "http://localhost:8080")
 
 def request(method, path, body=None, token=None):
     headers = {"Accept": "application/json"}
